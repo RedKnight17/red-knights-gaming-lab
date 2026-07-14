@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RED KNIGHT'S GAME LOG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --bg-alt: #050505;
+    --panel: #15142450;
+    --panel-solid: #16152a;
+    --line: #2a2942;
+    --text: #e7e6f4;
+    --muted: #8f8caf;
+    --purple: #b83bff;
+    --cyan: #2fd8ff;
+    --pink: #ff3bcb;
+    --red: #ff3b3b;
+    --orange: #ff9d3b;
+    --yellow: #f8ff3b;
+    --green: #3bff85;
+    --blue: #3b7bff;
+    --rainbow: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--cyan), var(--blue), var(--purple), var(--pink));
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rubik', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .display {
+    font-family: 'Chakra Petch', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(10px);
+    background: rgba(10,10,18,0.75);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 700; font-size: 18px; letter-spacing: 0.06em; }
+  .logo span { color: var(--cyan); }
+  .navlinks { display: flex; gap: 28px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .navlinks a:hover { color: var(--text); }
+
+  .ticker {
+    background: var(--rainbow);
+    background-size: 300% 100%;
+    animation: ledShift 6s linear infinite;
+    color: #0a0a12;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    padding: 7px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  @keyframes ledShift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+  .ticker-track {
+    display: inline-block;
+    animation: scroll 22s linear infinite;
+  }
+  .ticker-track span { margin: 0 28px; }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .hero { position: relative; z-index: 1; padding: 90px 0 70px; text-align: left; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--cyan); letter-spacing: 0.14em;
+    border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .hero h1 {
+    font-size: clamp(38px, 7vw, 74px);
+    line-height: 1.02;
+    font-weight: 700;
+    background: var(--rainbow);
+    background-size: 300% 100%;
+    animation: ledShift 8s linear infinite;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    max-width: 850px;
+  }
+  .hero p.sub {
+    margin-top: 20px; max-width: 520px; color: var(--muted); font-size: 16px;
+  }
+  .hero-stats { display: flex; gap: 36px; margin-top: 40px; flex-wrap: wrap; }
+  .stat .num { font-family: 'Chakra Petch'; font-size: 28px; font-weight: 700; color: var(--text); }
+  .stat .num.c { color: var(--cyan); }
+  .stat .num.p { color: var(--purple); }
+  .stat .label { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+
+  section { position: relative; z-index: 1; padding: 70px 0; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 34px; flex-wrap: wrap; gap: 10px;}
+  .sec-head h2 {
+    font-size: clamp(24px, 4vw, 34px);
+    background: var(--rainbow);
+    background-size: 300% 100%;
+    animation: ledShift 9s linear infinite;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sec-head p { color: var(--muted); font-size: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .rainbow-text {
+    background: var(--rainbow);
+    background-size: 300% 100%;
+    animation: ledShift 8s linear infinite;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .rainbow-border {
+    border: 2px solid !important;
+    border-image: var(--rainbow) 1;
+    border-image-slice: 1;
+  }
+  nav { border-bottom: 3px solid; border-image: var(--rainbow) 1; border-image-slice: 1; }
+  footer { border-top: 3px solid; border-image: var(--rainbow) 1; border-image-slice: 1; }
+
+  .card {
+    background: var(--panel-solid);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover { transform: translateY(-5px); border-color: transparent; box-shadow: 0 0 0 2px var(--card-glow, var(--cyan)), 0 8px 24px -6px var(--card-glow, var(--cyan)); }
+  .thumb {
+    height: 130px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px;
+  }
+  .thumb .rank {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.2);
+    font-family: 'Chakra Petch'; font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 999px; letter-spacing: 0.05em;
+  }
+  .card-body { padding: 16px 18px 18px; }
+  .card-body h3 { font-size: 17px; margin-bottom: 6px; }
+  .tag {
+    display: inline-block; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--cyan); border: 1px solid var(--line); padding: 3px 8px; border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .card-body p.desc { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+  .stars { font-size: 14px; color: var(--pink); letter-spacing: 2px; }
+
+  .about-block {
+    background: var(--panel-solid);
+    border: 2px solid;
+    border-image: var(--rainbow) 1;
+    border-image-slice: 1;
+    border-radius: 18px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 30px;
+    align-items: center;
+  }
+  .avatar-blob {
+    width: 92px; height: 92px; border-radius: 20px;
+    background: var(--rainbow);
+    background-size: 300% 100%;
+    animation: ledShift 10s linear infinite;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+    flex-shrink: 0;
+  }
+  .about-block h3 { font-size: 20px; margin-bottom: 8px; }
+  .about-block p { color: var(--muted); font-size: 14.5px; max-width: 560px; }
+
+  .guide-list { display: flex; flex-direction: column; gap: 12px; }
+  .guide-row {
+    position: relative;
+    display: flex; align-items: center; gap: 18px;
+    background: var(--panel-solid);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 20px 16px 26px;
+    transition: border-color 0.2s ease;
+    overflow: hidden;
+  }
+  .guide-row::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: var(--rainbow);
+    background-size: 300% 100%;
+    animation: ledShift 5s linear infinite;
+  }
+  .guide-row:hover { border-color: var(--purple); }
+  .guide-num {
+    font-family: 'Chakra Petch'; font-weight: 700; color: var(--purple);
+    font-size: 13px; width: 34px; flex-shrink: 0;
+  }
+  .guide-row h4 { font-size: 15px; margin-bottom: 3px; }
+  .guide-row p { font-size: 13px; color: var(--muted); }
+
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--line);
+    padding: 34px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .profile {
+    background: var(--panel-solid);
+    border: 2px solid;
+    border-image: var(--rainbow) 1;
+    border-image-slice: 1;
+    border-radius: 18px;
+    padding: 32px;
+    margin-bottom: 28px;
+  }
+  .profile-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+  .profile-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+    flex-shrink: 0;
+  }
+  .profile-head h3 { font-size: 22px; }
+  .profile-head .dev { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px; margin: 20px 0;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat-box .label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+  .stat-box .value { font-family: 'Chakra Petch'; font-size: 16px; font-weight: 600; }
+
+  .profile-section { margin-top: 18px; }
+  .profile-section h4 {
+    font-family: 'Chakra Petch'; font-size: 13px; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--cyan); margin-bottom: 6px;
+  }
+  .profile-section p { font-size: 14px; color: var(--text); opacity: 0.9; }
+
+  footer .logo { display: block; margin-bottom: 10px; }
+
+  .sub-banner {
+    background: var(--panel-solid);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 26px 30px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .sub-banner::before {
+    content: '';
+    position: absolute; inset: -2px;
+    background: var(--rainbow);
+    background-size: 300% 100%;
+    animation: ledShift 7s linear infinite;
+    z-index: -1;
+    border-radius: 17px;
+  }
+  .sub-banner::after {
+    content: '';
+    position: absolute; inset: 2px;
+    background: var(--panel-solid);
+    border-radius: 14px;
+    z-index: -1;
+  }
+  .sub-banner-text h3 { font-size: 18px; margin-bottom: 4px; }
+  .sub-banner-text p { color: var(--muted); font-size: 13.5px; }
+  .sub-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #ff1e2d; color: #fff; font-family: 'Chakra Petch';
+    font-weight: 700; font-size: 14px; letter-spacing: 0.04em;
+    padding: 12px 22px; border-radius: 8px; text-transform: uppercase;
+    white-space: nowrap; transition: transform 0.15s ease;
+  }
+  .sub-btn:hover { transform: scale(1.04); }
+
+  .navlinks .yt-link {
+    background: var(--rainbow); background-size: 300% 100%; animation: ledShift 6s linear infinite;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-weight: 700;
+  }
+
+  @media (max-width: 560px) {
+    .about-block { grid-template-columns: 1fr; text-align: center; }
+    .about-block { justify-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">REDKNIGHT<span>.GG</span></div>
+    <div class="navlinks">
+      <a href="#games">Games</a>
+      <a href="#iconic">Iconic</a>
+      <a href="#hall-of-fame">Hall of Fame</a>
+      <a href="#guides">Guides</a>
+      <span class="yt-link">▶ Sub 2 Red_Knight</span>
+    </div>
+  </div>
+</nav>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>🔥 NOW GRINDING: BLOX FRUITS</span>
+    <span>⚽ TOP PICK: FUT</span>
+    <span>🏝️ SURVIVED: NATURAL DISASTER SURVIVAL</span>
+    <span>🎮 5 GAMES TRACKED</span>
+    <span>🔥 NOW GRINDING: BLOX FRUITS</span>
+    <span>⚽ TOP PICK: FUT</span>
+    <span>🏝️ SURVIVED: NATURAL DISASTER SURVIVAL</span>
+    <span>🎮 5 GAMES TRACKED</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> PLAYER STATUS: ONLINE</div>
+    <h1>Red Knight's<br>Game Log</h1>
+    <p class="sub">Every game on this page has actually been played, ranked, and argued about. No filler, just the ones worth your time.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num c">5</div><div class="label">Games Tracked</div></div>
+      <div class="stat"><div class="num p">4.8</div><div class="label">Avg Rating</div></div>
+      <div class="stat"><div class="num">1</div><div class="label">Top Game: Blox Fruits</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="games">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Favorite Games</h2>
+      <p>Ranked by how much time I actually put in</p>
+    </div>
+    <div class="grid" id="gameGrid"></div>
+  </div>
+</section>
+
+<section id="iconic">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Most Iconic Roblox Games of All Time</h2>
+      <p>In order of release — the games that shaped the platform</p>
+    </div>
+    <div class="guide-list" id="iconicList"></div>
+    <div style="margin-top:22px; text-align:center;">
+      <a href="#hall-of-fame" class="sub-btn" style="background: var(--rainbow); background-size:300% 100%; animation: ledShift 6s linear infinite;">See the Full Hall of Fame ↓</a>
+    </div>
+  </div>
+</section>
+
+<section id="hall-of-fame">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Hall of Fame</h2>
+      <p>Release dates, current status, records, and what's next — for the biggest games Roblox has ever seen</p>
+    </div>
+    <div id="profileList"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-block">
+      <div class="avatar-blob">
+        <svg viewBox="0 0 64 64" width="52" height="52">
+          <rect x="18" y="6" width="28" height="22" rx="3" fill="#ffd21e"/>
+          <rect x="22" y="14" width="6" height="4" fill="#1a1a1a"/>
+          <rect x="36" y="14" width="6" height="4" fill="#1a1a1a"/>
+          <rect x="14" y="30" width="36" height="20" rx="3" fill="#ff1e2d"/>
+          <rect x="6" y="31" width="9" height="17" rx="3" fill="#ff1e2d"/>
+          <rect x="49" y="31" width="9" height="17" rx="3" fill="#ff1e2d"/>
+          <rect x="6" y="45" width="9" height="6" rx="2" fill="#ffd21e"/>
+          <rect x="49" y="45" width="9" height="6" rx="2" fill="#ffd21e"/>
+          <rect x="19" y="51" width="11" height="11" rx="2" fill="#1a1a1a"/>
+          <rect x="34" y="51" width="11" height="11" rx="2" fill="#1a1a1a"/>
+        </svg>
+      </div>
+      <div>
+        <h3>About This Page</h3>
+        <p>I'm Red Knight — I play a lot of Roblox and this is where I keep track of what I'm into right now, what's worth trying, and tips I've picked up along the way. This page updates whenever I find something new to obsess over.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="subscribe">
+  <div class="wrap">
+    <div class="sub-banner">
+      <div class="sub-banner-text">
+        <h3>🎬 Watch me actually play these games</h3>
+        <p>New Roblox videos regularly — sub so you don't miss one.</p>
+      </div>
+      <div style="text-align:center;">
+        <span class="sub-btn" style="cursor:default;">▶ Sub 2 Red_Knight</span>
+        <div style="margin-top:8px; font-size:12px; color:var(--muted); font-family:'Chakra Petch';">https://www.youtube.com/@Red_Knight</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Tips &amp; Guides</h2>
+      <p>Stuff I wish I knew earlier</p>
+    </div>
+    <div class="guide-list" id="guideList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">REDKNIGHT<span style="color:var(--cyan)">.GG</span></div>
+    Made with 💜 for the grind. Not affiliated with Roblox Corporation.<br>
+    <span style="color:var(--cyan); margin-top:6px; display:inline-block;">▶ Sub 2 Red_Knight — https://www.youtube.com/@Red_Knight</span>
+  </div>
+</footer>
+
+<script>
+  const games = [
+    { icon: '🍥', name: 'Blox Fruits', tag: 'Adventure / Fighting', rating: 5, desc: 'Grinding for the next fruit is basically a personality trait at this point.', glow: '#ff3b3b' },
+    { icon: '⚽', name: 'Fut', tag: 'Sports', rating: 5, desc: 'Building the perfect squad and taking it into ranked matches.', glow: '#ff9d3b' },
+    { icon: '🏚️', name: 'Forsaken', tag: 'Horror / Survival', rating: 4, desc: 'Tense, fast rounds where one wrong move gets you caught.', glow: '#f8ff3b' },
+    { icon: '🏎️', name: 'Formula Apex', tag: 'Racing', rating: 4, desc: 'Proper racing sim energy — tuning setups and chasing lap times.', glow: '#3bff85' },
+    { icon: '🌪️', name: 'Natural Disaster Survival', tag: 'Survival', rating: 4, desc: 'Classic for a reason — never know which disaster is coming next.', glow: '#2fd8ff' },
+  ];
+
+  const guides = [
+    { title: 'Best starter fruits in Blox Fruits', desc: 'What to pick early on so you\'re not stuck re-rolling later.' },
+    { title: 'Building a balanced Fut squad', desc: 'Chemistry links matter more than stacking big names.' },
+    { title: 'Surviving longer in Forsaken', desc: 'Sound cues to listen for before the killer gets close.' },
+    { title: 'Setup tuning in Formula Apex', desc: 'Adjusting downforce and gearing for tighter tracks.' },
+    { title: 'Reading the warning signs in Natural Disaster Survival', desc: 'Each disaster has a tell right before it hits — here\'s what to watch for.' },
+    { title: 'Spotting the murderer in MM2', desc: 'Watch how people move in a crowd — innocents react, the murderer doesn\'t.' },
+    { title: 'Hatching better pets in Adopt Me', desc: 'Which eggs are worth saving Bucks for instead of buying the first one you see.' },
+    { title: 'Escaping fast in Jailbreak', desc: 'Best vehicles and shortcuts for a clean getaway after a heist.' },
+    { title: 'Beating Doors without dying once', desc: 'Which entities to run from versus which ones just want you to stay quiet.' },
+    { title: 'Getting more out of Brookhaven RP', desc: 'Free items and vehicles most new players miss on their first visit.' },
+    { title: 'Growing crops efficiently in Grow a Garden', desc: 'Timing your harvests around events instead of just planting randomly.' },
+  ];
+
+  const iconicGames = [
+    { name: 'Natural Disaster Survival', year: '2011', note: 'One of Roblox\'s oldest still-active games — 14+ years and counting.' },
+    { name: 'Murder Mystery 2', year: '2014', note: 'Over a decade running strong, with one of the biggest trading economies on the platform.' },
+    { name: 'Jailbreak', year: '2017', note: 'The first Roblox game ever to hit 100,000 concurrent players.' },
+    { name: 'Adopt Me!', year: '2017', note: 'Over 40 billion visits and counting — one of the most-visited games ever made.' },
+    { name: 'Blox Fruits', year: '2019', note: 'Consistently one of the top 3 most-visited games on all of Roblox.' },
+    { name: 'Piggy', year: '2020', note: 'Became the fastest game in Roblox history to reach 1 billion visits.' },
+    { name: 'Brookhaven RP', year: '2020', note: 'Peaked at around 800,000 concurrent players at its height.' },
+    { name: 'Doors', year: '2022', note: 'The second-fastest game ever to hit 1 billion visits, right behind Piggy.' },
+    { name: 'Forsaken', year: '2024', note: 'Won Best Survival Experience at the 2025 Roblox Innovation Awards.' },
+    { name: 'Grow a Garden', year: '2025', note: 'Holds the all-time concurrent player record for any video game — 22.3 million at once.' },
+  ];
+
+  const grid = document.getElementById('gameGrid');
+  games.forEach((g, i) => {
+    const stars = '★'.repeat(g.rating) + '☆'.repeat(5 - g.rating);
+    const hue = 250 + i * 18;
+    const card = document.createElement('div');
+    card.className = 'card rainbow-border';
+    card.style.setProperty('--card-glow', g.glow);
+    card.innerHTML = `
+      <div class="thumb" style="background: linear-gradient(135deg, hsl(${hue},70%,22%), hsl(${hue+40},70%,14%));">
+        <span class="rank">#${i+1}</span>
+        ${g.icon}
+      </div>
+      <div class="card-body">
+        <div class="tag">${g.tag}</div>
+        <h3>${g.name}</h3>
+        <p class="desc">${g.desc}</p>
+        <div class="stars">${stars}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  const guideList = document.getElementById('guideList');
+  guides.forEach((g, i) => {
+    const row = document.createElement('div');
+    row.className = 'guide-row';
+    row.innerHTML = `
+      <div class="guide-num">0${i+1}</div>
+      <div>
+        <h4>${g.title}</h4>
+        <p>${g.desc}</p>
+      </div>
+    `;
+    guideList.appendChild(row);
+  });
+
+  const iconicList = document.getElementById('iconicList');
+  iconicGames.forEach((g, i) => {
+    const row = document.createElement('div');
+    row.className = 'guide-row';
+    row.innerHTML = `
+      <div class="guide-num">${i+1}</div>
+      <div>
+        <h4>${g.name} <span style="color:var(--muted); font-weight:400;">— ${g.year}</span></h4>
+        <p>${g.note}</p>
+      </div>
+    `;
+    iconicList.appendChild(row);
+  });
+
+  const profiles = [
+    {
+      icon: '🍥', glow: '#ff3b3b',
+      name: 'Blox Fruits',
+      dev: 'Gamer Robot Inc.',
+      released: 'January 16, 2019',
+      visits: '60B+',
+      status: '~300K average CCU · 3rd most-visited game on Roblox',
+      records: 'One of the highest total visit counts of any Roblox game ever, and one of the longest continuously-updated games on the platform (7+ years of major updates).',
+      future: 'The next major content update is expected in the second half of 2026, though Gamer Robot hasn\'t confirmed an exact date yet.',
+    },
+    {
+      icon: '🔪', glow: '#2fd8ff',
+      name: 'Murder Mystery 2 (MM2)',
+      dev: 'Nikilis',
+      released: 'January 18, 2014',
+      visits: '27B+',
+      status: 'Over 250K CCU · still receiving regular updates',
+      records: 'Was the single most-visited game on all of Roblox from February to August 2017, and has stayed active for over a decade — one of the platform\'s longest-running hits, with one of its largest item-trading economies.',
+      future: 'No major overhaul has been announced — Nikilis continues to ship seasonal skins, knife drops, and smaller balance updates.',
+    },
+    {
+      icon: '🏚️', glow: '#f8ff3b',
+      name: 'Forsaken',
+      dev: 'Forsaken Dev Team',
+      released: 'December 25, 2024',
+      visits: '5B+',
+      status: 'Still in Alpha · roughly 80K average CCU',
+      records: 'Won "Best Survival Experience" at the 2025 Roblox Innovation Awards in under a year since release — one of the fastest awards wins for a horror/survival game on the platform.',
+      future: 'A new killer, Azure, is currently being playtested and is expected to release soon, alongside continued chapter updates.',
+    },
+    {
+      icon: '🏎️', glow: '#3bff85',
+      name: 'Formula Apex',
+      dev: 'Project:Apex',
+      released: 'November 29, 2021',
+      visits: '150M+',
+      status: 'Actively updated · Content Updates on no fixed schedule',
+      records: 'One of the only Roblox games ever ported to Xbox (Oct 2023) and PlayStation (Oct 2023) consoles, not just PC and mobile. Features 16 circuits and over 140 liveries.',
+      future: 'The dev team continues to release "Content Updates" adding new cars, tracks, and features, though there\'s no public roadmap for exact dates.',
+    },
+    {
+      icon: '🌪️', glow: '#3b7bff',
+      name: 'Natural Disaster Survival',
+      dev: 'Stickmasterluke',
+      released: 'December 4, 2011',
+      visits: '4B+',
+      status: 'Still active · around 10K CCU on a typical day',
+      records: 'One of the oldest games still actively played on Roblox (14+ years). Reached 1 billion visits by February 2020 and has held steady popularity with barely any updates — a rare feat for such an old game.',
+      future: 'Updates are infrequent (sometimes years apart), but the game still occasionally gets new maps or disasters.',
+    },
+    {
+      icon: '🌱', glow: '#b83bff',
+      name: 'Grow a Garden',
+      dev: 'Splitting Point Studios / BMWLux',
+      released: 'March 26, 2025',
+      visits: '35B+',
+      status: 'One of Roblox\'s top revenue-generating games',
+      records: 'Holds the all-time concurrent player record for ANY video game ever — 22.3 million players online at once (August 2025), beating Fortnite\'s previous record of 15.3 million. Also the fastest Roblox game ever to reach 1 billion visits, doing it in just 33 days.',
+      future: 'The devs run frequent themed events and weekly updates to keep the concurrent-player numbers climbing.',
+    },
+  ];
+
+  const profileList = document.getElementById('profileList');
+  profiles.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'profile';
+    card.innerHTML = `
+      <div class="profile-head">
+        <div class="profile-icon" style="background:${p.glow}22; border:1px solid ${p.glow}55;">${p.icon}</div>
+        <div>
+          <h3>${p.name}</h3>
+          <div class="dev">by ${p.dev}</div>
+        </div>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-box"><div class="label">Released</div><div class="value">${p.released}</div></div>
+        <div class="stat-box"><div class="label">Total Visits</div><div class="value">${p.visits}</div></div>
+        <div class="stat-box"><div class="label">Status</div><div class="value" style="font-size:13px;">${p.status}</div></div>
+      </div>
+      <div class="profile-section">
+        <h4>Records It Broke &amp; Still Holds</h4>
+        <p>${p.records}</p>
+      </div>
+      <div class="profile-section">
+        <h4>What's Next</h4>
+        <p>${p.future}</p>
+      </div>
+    `;
+    profileList.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
